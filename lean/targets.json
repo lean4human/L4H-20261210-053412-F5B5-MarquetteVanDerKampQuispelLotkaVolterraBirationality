@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053412-F5B5-MarquetteVanDerKampQuispelLotkaVolterraBirationality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $1\\le k\\le m$, define the forward Lotka–Volterra first integrals by\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\nPut $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism of $K$ given by $\\iota(x_i)=x_{n+1-i}$. The conjecture is that the following field equalities hold in the respective parities.\n\n$$\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k\\le m-1},x_n\\bigr)=K, & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k\\le m-1},x_n\\bigr)=K, & n=2m.\n\\end{cases}\n$$\n\nEquivalently, the change of variables from $x_1,\\ldots,x_n$ to the listed $n-1$ integrals and $x_n$ is birational. A reversed-integral index range with no indices contributes no entries.",
+          "title": "Marquette–van der Kamp–Quispel conjecture on birational Lotka–Volterra coordinates",
+          "value": "The conjecture gives rational coordinates using the known first integrals and one original coordinate. The completeness method of §2 can then express a rational first integral in these coordinates and test its dependence on $x_n$."
+        },
+        "zh": {
+          "statement": "对 $1\\le k\\le m$，定义 Lotka–Volterra 系统的正向第一积分\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\n令 $G_k=\\iota(F_k)$，其中 $\\iota$ 是由 $\\iota(x_i)=x_{n+1-i}$ 给出的 $K$ 的 $F$-自同构。猜想断言奇数维与偶数维分别满足下列域等式。\n\n$$\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k\\le m-1},x_n\\bigr)=K, & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k\\le m-1},x_n\\bigr)=K, & n=2m.\n\\end{cases}\n$$\n\n等价地，从 $x_1,\\ldots,x_n$ 到所列 $n-1$ 个第一积分及 $x_n$ 的变量变换是双有理的。反向积分的下标区间为空时，该项列表为空。",
+          "title": "Marquette–van der Kamp–Quispel 的 Lotka–Volterra 双有理坐标猜想",
+          "value": "该猜想用已知第一积分与一个原坐标给出有理坐标系，从而可按第 2 节的完备性方法，在这组坐标下表示有理第一积分并检验它对 $x_n$ 的依赖。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ian Marquette",
+          "Peter H. van der Kamp",
+          "G.R.W. Quispel"
+        ],
+        "locator": "Appendix A, opening conjecture (p. 19), also stated in the final paragraph of §2 (p. 5). The integrals are defined in §3 (pp. 5–6), with the lists in Proposition 8 (p. 6) and Appendix A.1–A.2 (pp. 19–20).",
+        "path": "README.md",
+        "prior_credit": "Marquette, van der Kamp, and Quispel give an explicit inverse in dimension five in Example 7 and report finite Maple checks in Appendix A. The cited TrureTuring theorem proves generation of the rational function field in every dimension n ≥ 2 over every characteristic-zero field.",
+        "revision": "9b210da99557ccd3c7e20706e367e17f25d813e6",
+        "sha256": "f79e0ecfa53ab185a3cc578035505b4eb41e02c54d58c8a906204122b57c95ce"
+      },
+      "state": "preparing",
+      "target_digest": "ad580ce20113252e0154b70730f8315fc05b7f6edba0ff71a2c4c75bfda2e299"
+    }
+  }
 }
