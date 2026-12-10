@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and $F$ any field of characteristic zero. Let $x_1,\\ldots,x_n$ be algebraically independent indeterminates over $F$, and set $K=F(x_1,\\ldots,x_n)$, $m=\\lfloor(n+1)/2\\rfloor$, and $S_j=\\sum_{\\ell=1}^j x_\\ell$ for $0\\le j\\le n$. Empty sums are zero and empty products are one.",
+      "id": "ambient-field-and-parameters",
+      "lean_fragment": "abbrev LVFunctionField (F : Type*) [Field F] (n : ℕ) :=\n  FractionRing (MvPolynomial (Fin n) F)\n\nprivate noncomputable def lvCoordPoly (F : Type*) [Field F] (n i : ℕ) :\n    MvPolynomial (Fin n) F :=\n  if h : i < n then MvPolynomial.X ⟨i, h⟩ else 0\n\n-- Coordinate indices start at zero. Integral indices start at one.\nnoncomputable def lvCoord (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  algebraMap _ _ (lvCoordPoly F n i)\n\nnoncomputable def lvPartialSum (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  ∑ j ∈ range i, lvCoord F n j\n\ndef lvHalf (n : ℕ) : ℕ := (n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]",
+      "id": "odd-forward-integrals",
+      "lean_fragment": "noncomputable def lvForward (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  if n % 2 = 1 then\n    lvPartialSum F n (2 * k - 1) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s) / lvCoord F n (2 * s - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.",
+      "id": "even-forward-integrals",
+      "lean_fragment": "  else\n    lvPartialSum F n (2 * k) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s + 1) / lvCoord F n (2 * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism of $K$ given by $\\iota(x_i)=x_{n+1-i}$. The conjecture is that the following field equalities hold in the respective parities.",
+      "id": "reversal-integrals",
+      "lean_fragment": "-- Reversing the variables gives a suffix sum and a reindexed prefix product.\nnoncomputable def lvReverse (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  (lvPartialSum F n n - lvPartialSum F n (2 * (lvHalf n - k))) *\n    ∏ s ∈ range (lvHalf n - k), lvCoord F n (2 * s) / lvCoord F n (2 * s + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k\\le m-1},x_n\\bigr)=K, & n=2m-1,\\\\[4pt]",
+      "id": "odd-field-generation",
+      "lean_fragment": "noncomputable def lvInputs (F : Type*) [Field F] (n : ℕ) (i : Fin n) : LVFunctionField F n :=\n  if i.val < lvHalf n then lvForward F n (i.val + 1)\n  else if i.val + 1 < n then\n    lvReverse F n (i.val - lvHalf n + if n % 2 = 1 then 2 else 1)\n  else lvCoord F n (n - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] [CharZero F] (n : ℕ), 2 ≤ n →\n    IntermediateField.adjoin F (Set.range (lvInputs F n)) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k\\le m-1},x_n\\bigr)=K, & n=2m.",
+      "id": "even-field-generation",
+      "lean_fragment": "noncomputable def lvInputs (F : Type*) [Field F] (n : ℕ) (i : Fin n) : LVFunctionField F n :=\n  if i.val < lvHalf n then lvForward F n (i.val + 1)\n  else if i.val + 1 < n then\n    lvReverse F n (i.val - lvHalf n + if n % 2 = 1 then 2 else 1)\n  else lvCoord F n (n - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] [CharZero F] (n : ℕ), 2 ≤ n →\n    IntermediateField.adjoin F (Set.range (lvInputs F n)) = ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b210da99557ccd3c7e20706e367e17f25d813e6",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the all-dimensional coordinate change as generation of the full rational function field by the parity-specific integrals of Proposition 8 and the last original coordinate.",
+      "credit": "Ian Marquette, Peter H. van der Kamp and G.R.W. Quispel pose the conjecture, give the dimension-five inverse and report bounded Maple checks. Section 3 credits reference [19] for the integrals. The cited TrureTuring theorem proves field generation.",
+      "motivation": "Section 2 uses a birational coordinate change to express rational first integrals in terms of the known integrals and one remaining coordinate, whose dependence can then be examined.",
+      "statement": "For $1\\le k\\le m$, define the forward Lotka–Volterra first integrals by\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\nPut $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism of $K$ given by $\\iota(x_i)=x_{n+1-i}$. The conjecture is that the following field equalities hold in the respective parities.\n\n$$\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k\\le m-1},x_n\\bigr)=K, & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k\\le m-1},x_n\\bigr)=K, & n=2m.\n\\end{cases}\n$$\n\nEquivalently, the change of variables from $x_1,\\ldots,x_n$ to the listed $n-1$ integrals and $x_n$ is birational. A reversed-integral index range with no indices contributes no entries.",
+      "title": "Marquette–van der Kamp–Quispel conjecture on birational Lotka–Volterra coordinates"
+    },
+    "zh": {
+      "contribution": "Lean 目标按命题 8 取奇数维和偶数维的积分列表，将任意维的坐标变换写成这些积分与最后一个原坐标生成整个有理函数域。",
+      "credit": "Ian Marquette、Peter H. van der Kamp 与 G.R.W. Quispel 提出猜想，给出五维逆变换并报告有限范围的 Maple 核验。第 3 节将积分归于文献 [19]，固定版本的 TrureTuring 定理给出一般的域生成结论。",
+      "motivation": "第 2 节借助双有理坐标变换，用已知积分和一个剩余坐标表示有理第一积分，再检验该函数对剩余坐标的依赖。",
+      "statement": "对 $1\\le k\\le m$，定义 Lotka–Volterra 系统的正向第一积分\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\n令 $G_k=\\iota(F_k)$，其中 $\\iota$ 是由 $\\iota(x_i)=x_{n+1-i}$ 给出的 $K$ 的 $F$-自同构。猜想断言奇数维与偶数维分别满足下列域等式。\n\n$$\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k\\le m-1},x_n\\bigr)=K, & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k\\le m-1},x_n\\bigr)=K, & n=2m.\n\\end{cases}\n$$\n\n等价地，从 $x_1,\\ldots,x_n$ 到所列 $n-1$ 个第一积分及 $x_n$ 的变量变换是双有理的。反向积分的下标区间为空时，该项列表为空。",
+      "title": "Marquette–van der Kamp–Quispel 的 Lotka–Volterra 双有理坐标猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053412-F5B5-MarquetteVanDerKampQuispelLotkaVolterraBirationality",
+  "review_scope": {
+    "boundary_cases": "The reversed list is empty at n = 2 and n = 3. The forward product is empty at k = m. Dimension one gives an identity map if the opening conjecture is extended using an empty list of distinct integrals.",
+    "correspondence": {
+      "conclusion": "The equality says that every original rational coordinate belongs to the field generated by the listed integrals and x_n, as required for the rational inverse in Appendix A.",
+      "correspondence": "Coordinate indices in Lean start at zero, and integral indices start at one. Ico k m implements the product through m−1. Reversal becomes a suffix sum times a reindexed prefix product.",
+      "definitions": "Section 2 (p. 2) fixes the rational function field. Section 3 (pp. 5–6) defines the two F_k products and equation (13) defines reversal. Proposition 8 identifies the distinct integrals.",
+      "hypotheses": "Every characteristic-zero field is allowed as in §2. The target takes natural dimensions at least two and the polynomial variables indexed by Fin n are independent indeterminates.",
+      "reviewer": "site-review-LG14BRidGE4EKKdIo1gai3DPxjYA3EyICHleG_cUG5Y",
+      "scope": "Appendix A.2 omits G_1 in the displayed tuple. Proposition 8 and equation (63) identify that entry. Questions 5 and 6 and the prescribed inverse identities have distinct conclusions.",
+      "source_statement": "The conjecture appears at the end of §2 (p. 5) and at the opening of Appendix A (p. 19) of arXiv:2602.17945v1."
+    },
+    "dependencies": "The frozen file imports Mathlib for the polynomial fractions and intermediate fields. The paper supplies the formulas and question. The proof wrapper cites the pinned TrureTuring theorem.",
+    "domains": "The base is any field of characteristic zero. The ambient field consists of fractions of multivariate polynomials in n independent variables, where n is a natural number at least two.",
+    "nonvacuity": "The rationals and n = 2 give an instance. Denominators in the listed products are genuine coordinate indeterminates and hence nonzero in the fraction field.",
+    "preparer": "site-publication-9b210da99557ccd3c7e20706e367e17f25d813e6",
+    "reviewer": "site-review-LG14BRidGE4EKKdIo1gai3DPxjYA3EyICHleG_cUG5Y",
+    "source_sha256": "f79e0ecfa53ab185a3cc578035505b4eb41e02c54d58c8a906204122b57c95ce",
+    "target_digest": "ad580ce20113252e0154b70730f8315fc05b7f6edba0ff71a2c4c75bfda2e299"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ian Marquette",
+      "Peter H. van der Kamp",
+      "G.R.W. Quispel"
+    ],
+    "locator": "Appendix A, opening conjecture (p. 19), also stated in the final paragraph of §2 (p. 5). The integrals are defined in §3 (pp. 5–6), with the lists in Proposition 8 (p. 6) and Appendix A.1–A.2 (pp. 19–20).",
+    "path": "README.md",
+    "prior_credit": "Marquette, van der Kamp, and Quispel give an explicit inverse in dimension five in Example 7 and report finite Maple checks in Appendix A. The cited TrureTuring theorem proves generation of the rational function field in every dimension n ≥ 2 over every characteristic-zero field.",
+    "revision": "9b210da99557ccd3c7e20706e367e17f25d813e6",
+    "sha256": "f79e0ecfa53ab185a3cc578035505b4eb41e02c54d58c8a906204122b57c95ce"
+  },
+  "source_digest": "f79e0ecfa53ab185a3cc578035505b4eb41e02c54d58c8a906204122b57c95ce",
+  "sources": {
+    "README.md": {
+      "sha256": "f79e0ecfa53ab185a3cc578035505b4eb41e02c54d58c8a906204122b57c95ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\nabbrev LVFunctionField (F : Type*) [Field F] (n : ℕ) :=\n  FractionRing (MvPolynomial (Fin n) F)\n\nprivate noncomputable def lvCoordPoly (F : Type*) [Field F] (n i : ℕ) :\n    MvPolynomial (Fin n) F :=\n  if h : i < n then MvPolynomial.X ⟨i, h⟩ else 0\n\n-- Coordinate indices start at zero. Integral indices start at one.\nnoncomputable def lvCoord (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  algebraMap _ _ (lvCoordPoly F n i)\n\nnoncomputable def lvPartialSum (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  ∑ j ∈ range i, lvCoord F n j\n\ndef lvHalf (n : ℕ) : ℕ := (n + 1) / 2\n\nnoncomputable def lvForward (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  if n % 2 = 1 then\n    lvPartialSum F n (2 * k - 1) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s) / lvCoord F n (2 * s - 1)\n  else\n    lvPartialSum F n (2 * k) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s + 1) / lvCoord F n (2 * s)\n\n-- Reversing the variables gives a suffix sum and a reindexed prefix product.\nnoncomputable def lvReverse (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  (lvPartialSum F n n - lvPartialSum F n (2 * (lvHalf n - k))) *\n    ∏ s ∈ range (lvHalf n - k), lvCoord F n (2 * s) / lvCoord F n (2 * s + 1)\n\nnoncomputable def lvInputs (F : Type*) [Field F] (n : ℕ) (i : Fin n) : LVFunctionField F n :=\n  if i.val < lvHalf n then lvForward F n (i.val + 1)\n  else if i.val + 1 < n then\n    lvReverse F n (i.val - lvHalf n + if n % 2 = 1 then 2 else 1)\n  else lvCoord F n (n - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] [CharZero F] (n : ℕ), 2 ≤ n →\n    IntermediateField.adjoin F (Set.range (lvInputs F n)) = ⊤\n",
+    "state": "preparing",
+    "target_digest": "ad580ce20113252e0154b70730f8315fc05b7f6edba0ff71a2c4c75bfda2e299"
+  },
+  "target_id": "proposition"
+}

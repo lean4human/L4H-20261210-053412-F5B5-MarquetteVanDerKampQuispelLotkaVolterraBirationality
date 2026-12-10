@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum is empty at j = 0 and equals H at j = n. Natural division by two gives m = floor((n+1)/2).",
+      "clause": "ambient-field-and-parameters",
+      "conclusion": "Top as an intermediate field of the polynomial fraction ring denotes the whole rational function field K.",
+      "definitions": "The fraction ring of MvPolynomial (Fin n) F is K. The scalar map sends a polynomial variable to its coordinate in K and the partial sum is over the first j coordinates.",
+      "dependencies": "The ambient definitions use Mathlib fraction rings, multivariate polynomials, scalar maps and finite sums.",
+      "hypotheses": "Section 2 uses any characteristic-zero field and independent indeterminates. The frozen lower bound gives the nondegenerate range for the displayed lists.",
+      "nonvacuity": "The rationals are a characteristic-zero base field, and n = 2 supplies two distinct coordinate indeterminates.",
+      "quantifiers": "The target universally quantifies over characteristic-zero fields F and natural dimensions n with 2 ≤ n.",
+      "scope_and_credit": "Section 2, p. 2, fixes the field. Section 3, p. 5, defines H and the half-dimension m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = m the product is empty and F_m equals H. The smallest odd dimension in the target is n = 3.",
+      "clause": "odd-forward-integrals",
+      "conclusion": "The odd branch uses the sum of length 2k−1 and the numerator and denominator at zero-based indices 2s and 2s−1.",
+      "definitions": "The source odd formula multiplies the sum of 2k−1 variables by x_{2s+1}/x_{2s} for s from k through m−1.",
+      "dependencies": "The formula uses lvPartialSum, lvHalf, lvCoord and the interval Ico k m with its upper endpoint excluded.",
+      "hypotheses": "Oddness is n % 2 = 1. The bounds on n and k ensure each nonempty product uses valid coordinate indices.",
+      "nonvacuity": "At n = 3 the k = 1 product gives F_1 = x_1 x_3/x_2, with a nonzero indeterminate in the denominator.",
+      "quantifiers": "For n = 2m−1 the tuple uses the odd forward definition for every k from 1 through m.",
+      "scope_and_credit": "The paper states the odd formula in §3, p. 5, and attributes the integrals it recalls to reference [19].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = m the product is empty and F_m equals H. At n = 2 this is the sole forward integral F_1.",
+      "clause": "even-forward-integrals",
+      "conclusion": "The even branch uses the sum of length 2k and the numerator and denominator at zero-based indices 2s+1 and 2s.",
+      "definitions": "The source even formula multiplies the sum of 2k variables by x_{2s+2}/x_{2s+1} for s from k through m−1.",
+      "dependencies": "The formula uses Ico k m and the same partial sum and coordinate definitions, with the even index shifts.",
+      "hypotheses": "The other branch of n % 2 = 1 is the even branch. The bound on n gives m ≥ 1 and both coordinate indices stay in range.",
+      "nonvacuity": "At n = 4 the k = 1 ratio is x_4/x_3, with a nonzero indeterminate in the denominator.",
+      "quantifiers": "For n = 2m the tuple uses the even forward definition for every k from 1 through m.",
+      "scope_and_credit": "The paper states the even formula in §3, p. 6, and attributes the integrals it recalls to reference [19].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = m the prefix product is empty and G_m = H. In odd dimensions G_1 equals F_1.",
+      "clause": "reversal-integrals",
+      "conclusion": "The zero-based ratio at 2t and 2t+1 represents x_{2t+1}/x_{2t+2}, which is the reversed factor in both parities.",
+      "definitions": "Applying x_i ↦ x_{n+1−i} to F_k replaces its initial sum by H minus S_{2(m−k)} and reverses the ratio factors.",
+      "dependencies": "The frozen expression uses lvPartialSum and lvCoord for the suffix sum and the finite prefix product.",
+      "hypotheses": "Setting t = m−1−s gives 0 ≤ t < m−k in both parities. The coordinate denominators stay in range.",
+      "nonvacuity": "For even n = 4 the formula at k = 1 gives (x_3 + x_4)x_1/x_2, the reversal of the even F_1.",
+      "quantifiers": "The F-automorphism acts on every coordinate. The reversed integral is defined for each 1 ≤ k ≤ m in either parity.",
+      "scope_and_credit": "The reversal is equation (13), p. 6. The source states the identities at k = m and at odd k = 1 immediately after it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 3 the tuple is F_1, H, x_3 with an empty reversed range. When the range is nonempty its last index is m−1.",
+      "clause": "odd-field-generation",
+      "conclusion": "The adjoin equality means the coordinates generate K. In particular each original coordinate is rational in the listed inputs.",
+      "definitions": "The tuple lists F_1 through F_m, then G_2 through G_{m−1}, then the original coordinate x_n.",
+      "dependencies": "The field operation is IntermediateField.adjoin, and lvInputs reserves its final slot for x_n.",
+      "hypotheses": "Proposition 8 uses the coincidences F_1 = G_1 and F_m = G_m to give the n−1 distinct odd integrals.",
+      "nonvacuity": "The ambient field has transcendence degree n, so generation by the n entries implies their algebraic independence.",
+      "quantifiers": "For each n = 2m−1 with n ≥ 2 and each characteristic-zero F, the input function is indexed by Fin n.",
+      "scope_and_credit": "Appendix A.1, p. 19, gives the odd tuple and Example 7 gives the dimension-five inverse. Equations (61) and (62) occur in the source’s particular inverse construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the tuple is H, x_2. For n = 4 it is F_1, H, G_1, x_4.",
+      "clause": "even-field-generation",
+      "conclusion": "The adjoin equality gives all rational coordinates as elements of the generated field and hence a rational inverse.",
+      "definitions": "The tuple lists F_1 through F_m, then G_1 through G_{m−1}, then the original coordinate x_n.",
+      "dependencies": "The even offset in lvInputs is 1 and the strict condition i.val + 1 < n reserves the final slot for x_n.",
+      "hypotheses": "If m ≥ 2, Proposition 8 includes G_1 and the m+1 slot of equation (63) equals G_1 by the definitions in (59) and (60).",
+      "nonvacuity": "For m ≥ 2 the displayed A.2 tuple is one entry short. Equation (63) and Proposition 8 support the n entries of the frozen tuple.",
+      "quantifiers": "For each n = 2m with n ≥ 2 and each characteristic-zero F, the input function is indexed by Fin n.",
+      "scope_and_credit": "The even list is supported by Proposition 8, p. 6, and Appendix A.2, p. 20, equation (63). The paper reports Maple checks through m = 8 for its explicit inverse.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f0b5b3c1dcfa68122d0909f203111ad6c7275d51f61893eaf51d08a2b89d51f",
+  "repository": "lean4human/L4H-20261210-053412-F5B5-MarquetteVanDerKampQuispelLotkaVolterraBirationality",
+  "reviewer_operation": "site-review-LG14BRidGE4EKKdIo1gai3DPxjYA3EyICHleG_cUG5Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The end of §2 and opening of Appendix A state the same conjecture. These clauses account for the ambient field and dimensions, both forward products, reversal, both lists of distinct integrals, the last coordinate, and equality with the full function field. Proposition 8 and equation (63) supply G_1, which is omitted in the displayed A.2 list. The integral and commutant completeness questions and the assertions about particular inverse formulas have their own conclusions.",
+  "source_digest": "f79e0ecfa53ab185a3cc578035505b4eb41e02c54d58c8a906204122b57c95ce",
+  "target_id": "proposition"
+}
